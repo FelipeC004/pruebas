@@ -1,0 +1,76 @@
+# =============================================================================
+# 30 Days 30 Projects — Global .gitignore
+# Multi-stack workspace (Node/TS, Python, Go, Rust, Java/.NET, OS & IDEs)
+# =============================================================================
+
+# --- OS & Editor Files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# --- Node.js / JavaScript / TypeScript ---
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.astro/
+.svelte-kit/
+.vite/
+.turbo/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Go / Rust / Compiled ---
+bin/
+obj/
+target/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# --- Databases & Local Storage ---
+*.sqlite
+*.sqlite3
+*.db
+data/local/
+
+# --- Logs & Coverage ---
+logs/
+*.log
+coverage/
+.nyc_output/
