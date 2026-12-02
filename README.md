@@ -6,9 +6,9 @@
 
 ## Propósito del Reto
 
-El reto **30 Days 30 Projects** consiste en diseñar, implementar, probar y documentar un proyecto de software independiente cada día durante 30 días.
+El reto de 30 proyectos en 30 días consiste en diseñar, implementar, probar y documentar un proyecto de software independiente cada día durante 30 días.
 
-Más allá de escribir código rápidamente con asistencia de Inteligencia Artificial, el enfoque central es tratar cada entrega como una **pieza de ingeniería informática a escala acotada**:
+El enfoque central es tratar cada entrega como una **pieza de ingeniería informática a escala acotada**:
 
 1. **Rigor técnico proporcional:** Definir qué problema se resuelve, cuáles son los límites del alcance, qué decisiones arquitectónicas se toman y cómo se valida que el software funciona correctamente.
 2. **Diversidad tecnológica:** Variar los stacks, lenguajes y paradigmas (Web Frontend, Backend/APIs, CLI, Automatización, Procesamiento de Datos, etc.) priorizando tecnologías relevantes en la industria real.
