@@ -1,6 +1,6 @@
 # 30 Days 30 Projects
 
-> **Un proyecto diario durante 30 días:** Desarrollo asistido por IA aplicando buenas prácticas de ingeniería de software, diseño técnico estructurado, validación formal y aprendizaje iterativo.
+> **Un proyecto diario durante 30 días:** Desarrollo asistido por IA aplicando prácticas de ingeniería de software, diseño técnico estructurado, validación formal y aprendizaje iterativo.
 
 ---
 
