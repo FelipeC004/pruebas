@@ -6,10 +6,10 @@ Este documento es la fuente de verdad operativa del reto: registra el estado rea
 
 ## Resumen Operativo
 
-- **Completados:** `1 / 30` (`3.3%`)
+- **Completados:** `2 / 30` (`6.7%`)
 - **En desarrollo:** `0`
 - **Abandonados / Reprogramados:** `0`
-- **Última actualización:** 2026-11-28
+- **Última actualización:** 2026-12-04
 
 ### Estados Válidos
 
@@ -27,7 +27,7 @@ Este documento es la fuente de verdad operativa del reto: registra el estado rea
 | Día | Estado | Proyecto | Categoría / Tipo | Stack Principal | Nivel | Fecha Cierre | Carpeta / Notas |
 | :-: | :----: | :------- | :--------------- | :-------------- | :---: | :----------: | :-------------- |
 | **01** | 🟩 Completado | Organizador automático de archivos | CLI / Automatización | Python 3 (Stdlib) | ★☆☆ | 2026-11-28 | [`day-01-file-organizer`](projects/day-01-file-organizer/) |
-| **02** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
+| **02** | 🟩 Completado | Renombrador masivo con Regex | CLI / Automatización | Python 3 + Pillow (EXIF) | ★☆☆ | 2026-12-04 | [`day-02-regex-renamer`](projects/day-02-regex-renamer/) |
 | **03** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
 | **04** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
 | **05** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
@@ -75,7 +75,7 @@ Si un proyecto cambia de estado a `🟥 Abandonado / Reprogramado`, se registra 
 | :--- | :---: | :--- |
 | Frontend / UI & UX | 0 | — |
 | Backend / APIs / Microservicios | 0 | — |
-| CLI / Automatización / DevTools | 1 | Day 01 (Python 3 Stdlib) |
+| CLI / Automatización / DevTools | 2 | Day 01 (Python Stdlib), Day 02 (Python + Pillow) |
 | Datos / Algoritmos / Simulación | 0 | — |
 | Full-Stack / Sistemas Integrados | 0 | — |
 
@@ -89,3 +89,8 @@ Síntesis honesta al cerrar cada día (qué se construyó, qué decisión técni
 - **Lo construido:** CLI en Python sin dependencias que ordena directorios por categoría, extensión o fecha con modo `--dry-run`, resolución de colisiones (`archivo (1).ext`), exclusión de descargas activas (`.crdownload`, `.part`) y reversión completa (`--undo`).
 - **Aprendizaje / Decisión clave:** Separar la planificación pura (`build_plan` con seguimiento en memoria de destinos reservados) de la ejecución física (`execute_plan`) garantiza que la simulación `--dry-run` prevea exactamente los mismos renombrados por colisión que ocurrirán en disco.
 - **Limitación / Deuda consciente:** El manifiesto `.organizer_history.json` guarda solo el último lote ejecutado (un solo nivel de `--undo`).
+
+### Día 02 — [Renombrador masivo con Regex](projects/day-02-regex-renamer/) (`2026-12-04`)
+- **Lo construido:** CLI en Python + Pillow que renombra archivos en lote mediante Regex y prefijos de fecha (EXIF con respaldo a `mtime`), con rescate/bloqueo ante nombres vacíos, colisiones en 2 niveles (fecha -> contador), renombrado en 2 fases tolerante a fallos, `--dry-run` y `--undo`.
+- **Aprendizaje / Decisión clave:** Planificación en 2 pasadas + ejecución en 2 fases temporales con rollback individual ante `PermissionError` para tolerar fallos en lotes grandes sin dejar archivos temporales sueltos. También diseñar tests sin falsos positivos (fechas EXIF vs `mtime` distintas y *mocking* de bloqueos).
+- **Limitación / Deuda consciente:** Solo lee EXIF de imágenes (no metadatos internos de video/audio) y guarda un solo nivel de historial `--undo`.

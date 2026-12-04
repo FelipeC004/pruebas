@@ -1,0 +1,3 @@
+# Dependencias del Día 02 — Renombrador Masivo con Regex
+# Pillow se usa únicamente para lectura de metadatos EXIF en imágenes.
+Pillow>=10.0.0
