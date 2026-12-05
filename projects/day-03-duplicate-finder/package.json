@@ -1,0 +1,14 @@
+{
+  "name": "day-03-duplicate-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Day 03 — Recursive duplicate file finder using 3-stage SHA-256/MD5 hashing and safe quarantine with undo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test tests/duplicate-finder.test.ts"
+  }
+}

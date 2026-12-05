@@ -6,7 +6,7 @@ Este documento es la fuente de verdad operativa del reto: registra el estado rea
 
 ## Resumen Operativo
 
-- **Completados:** `2 / 30` (`6.7%`)
+- **Completados:** `3 / 30` (`10.0%`)
 - **En desarrollo:** `0`
 - **Abandonados / Reprogramados:** `0`
 - **Última actualización:** 2026-12-04
@@ -28,7 +28,7 @@ Este documento es la fuente de verdad operativa del reto: registra el estado rea
 | :-: | :----: | :------- | :--------------- | :-------------- | :---: | :----------: | :-------------- |
 | **01** | 🟩 Completado | Organizador automático de archivos | CLI / Automatización | Python 3 (Stdlib) | ★☆☆ | 2026-11-28 | [`day-01-file-organizer`](projects/day-01-file-organizer/) |
 | **02** | 🟩 Completado | Renombrador masivo con Regex | CLI / Automatización | Python 3 + Pillow (EXIF) | ★☆☆ | 2026-12-04 | [`day-02-regex-renamer`](projects/day-02-regex-renamer/) |
-| **03** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
+| **03** | 🟩 Completado | Buscador de archivos duplicados | CLI / Automatización | TypeScript / Node 24 (Stdlib) | ★☆☆ | 2026-12-04 | [`day-03-duplicate-finder`](projects/day-03-duplicate-finder/) |
 | **04** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
 | **05** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
 | **06** | ⬜ Pendiente | *Por definir* | — | — | ★☆☆ | — | — |
@@ -75,7 +75,7 @@ Si un proyecto cambia de estado a `🟥 Abandonado / Reprogramado`, se registra 
 | :--- | :---: | :--- |
 | Frontend / UI & UX | 0 | — |
 | Backend / APIs / Microservicios | 0 | — |
-| CLI / Automatización / DevTools | 2 | Day 01 (Python Stdlib), Day 02 (Python + Pillow) |
+| CLI / Automatización / DevTools | 3 | Day 01 (Python Stdlib), Day 02 (Python + Pillow), Day 03 (TypeScript / Node 24) |
 | Datos / Algoritmos / Simulación | 0 | — |
 | Full-Stack / Sistemas Integrados | 0 | — |
 
@@ -94,3 +94,8 @@ Síntesis honesta al cerrar cada día (qué se construyó, qué decisión técni
 - **Lo construido:** CLI en Python + Pillow que renombra archivos en lote mediante Regex y prefijos de fecha (EXIF con respaldo a `mtime`), con rescate/bloqueo ante nombres vacíos, colisiones en 2 niveles (fecha -> contador), renombrado en 2 fases tolerante a fallos, `--dry-run` y `--undo`.
 - **Aprendizaje / Decisión clave:** Planificación en 2 pasadas + ejecución en 2 fases temporales con rollback individual ante `PermissionError` para tolerar fallos en lotes grandes sin dejar archivos temporales sueltos. También diseñar tests sin falsos positivos (fechas EXIF vs `mtime` distintas y *mocking* de bloqueos).
 - **Limitación / Deuda consciente:** Solo lee EXIF de imágenes (no metadatos internos de video/audio) y guarda un solo nivel de historial `--undo`.
+
+### Día 03 — [Buscador de archivos duplicados](projects/day-03-duplicate-finder/) (`2026-12-04`)
+- **Lo construido:** CLI en TypeScript (Node 24 sin dependencias externas) que escanea carpetas recursivamente mediante un embudo en 3 etapas (tamaño -> hash parcial de 8 KB -> `SHA-256`/`MD5` en streaming de 64 KB), conserva el archivo de ruta más corta con desempate alfabético y aísla duplicados en una cuarentena acumulativa con `--undo`.
+- **Aprendizaje / Decisión clave:** Usar un embudo progresivo evita lecturas innecesarias de disco (`0 B` de I/O leído en el escaneo real del workspace cuando todos los tamaños son únicos), y acumular los lotes en `.duplicates_quarantine/manifest.json` permite restaurar sin perder historial entre ejecuciones.
+- **Limitación / Deuda consciente:** Solo detecta copias exactas bit a bit (no similitud visual ni hardlinks) y el espacio en disco se libera definitivamente al borrar `.duplicates_quarantine/`.
