@@ -29,9 +29,14 @@ Cada día vive en su propia carpeta independiente dentro de `projects/`, con sus
 3. **Implementar:** Construir la solución paso a paso dentro de `projects/day-XX-nombre/`.
 4. **Probar y cerrar:** Validar que funcione bien, anotar limitaciones reales y actualizar [`PROGRESS.md`](PROGRESS.md).
 
-## Progresión
+## Progresión (4 bloques)
 
-Las ideas se van definiendo a medida que avanza el reto, pasando gradualmente desde utilidades pequeñas (CLIs, scripts, mini-herramientas) hasta proyectos interactivos, APIs y aplicaciones más completas.
+El reto avanza en 4 etapas temáticas subiendo complejidad de a poco:
+
+1. **Semana 1 (Días 01–07):** Automatización local y CLIs.
+2. **Semana 2 (Días 08–15):** APIs, bases de datos y backend.
+3. **Semana 3 (Días 16–23):** Interfaces interactivas y fullstack.
+4. **Semana 4 (Días 24–30):** Sistemas avanzados, concurrencia e IA.
 
 ## Enlaces útiles
 
